@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="writer.th — a zero-friction, local-first writing app">
+  <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+
+  <title>writer.th</title>
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>✦</text></svg>">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/sidebar.css">
+  <link rel="stylesheet" href="src/styles/editor.css">
+  <link rel="stylesheet" href="src/styles/ui.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Sidebar ── -->
+  <aside id="sidebar" class="open">
+    <div class="sidebar-header">
+      <span class="logo">writer<span>.th</span></span>
+      <button class="btn-new" id="btnNew" title="New note (Ctrl+N)" aria-label="New note">+</button>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        class="search-input"
+        id="searchInput"
+        type="search"
+        placeholder="Search notes…"
+        autocomplete="off"
+        aria-label="Search notes"
+      >
+    </div>
+
+    <div class="notes-list" id="notesList" role="list" aria-label="Notes"></div>
+
+    <div class="sidebar-footer">
+      <button class="btn-icon" id="btnDark" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <div style="flex:1"></div>
+      <span style="font-size:11px;color:var(--ink-faint);" id="noteCount" aria-live="polite"></span>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div id="overlay" aria-hidden="true"></div>
+
+  <!-- ── Editor area ── -->
+  <div id="editor-area">
+
+    <!-- Top bar -->
+    <div id="topbar" role="toolbar" aria-label="Note toolbar">
+      <button class="btn-menu" id="btnMenu" title="Toggle sidebar (Ctrl+\)" aria-label="Toggle sidebar">☰</button>
+      <input
+        id="note-title-input"
+        type="text"
+        placeholder="Untitled"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Note title"
+      >
+      <span class="topbar-meta" id="wordCount" aria-live="polite">0 words</span>
+      <button class="btn-delete" id="btnDelete" title="Delete note" aria-label="Delete note">✕</button>
+    </div>
+
+    <!-- Writing surface -->
+    <div id="editor-wrap">
+      <textarea
+        id="editor"
+        placeholder="Begin writing…"
+        spellcheck="true"
+        autocomplete="off"
+        aria-label="Note content"
+        aria-multiline="true"
+      ></textarea>
+
+      <!-- Empty state -->
+      <div id="empty-state" role="status" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <div class="empty-title">Nothing here yet</div>
+        <div class="empty-hint">Create a note to start writing</div>
+        <button class="btn-start" id="btnStart">New note</button>
+        <div class="kbd" aria-label="Keyboard shortcut: Ctrl N">
+          <kbd>Ctrl</kbd>+<kbd>N</kbd> to begin
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div id="bottombar" aria-label="Document stats">
+      <div class="save-indicator">
+        <div class="save-dot" id="saveDot" aria-hidden="true"></div>
+        <span id="saveStatus" aria-live="polite">saved</span>
+      </div>
+      <span aria-hidden="true">·</span>
+      <span id="charCount" aria-live="polite">0 chars</span>
+      <span aria-hidden="true">·</span>
+      <span id="readTime" aria-live="polite">0 min read</span>
+    </div>
+  </div>
+</div>
+
+<!-- Context menu -->
+<div class="ctx-menu" id="ctxMenu" role="menu" aria-label="Note options">
+  <div class="ctx-item" id="ctxRename" role="menuitem" tabindex="0">✎ Rename</div>
+  <div class="ctx-item danger" id="ctxDelete" role="menuitem" tabindex="0">✕ Delete</div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" role="status" aria-live="assertive"></div>
+
+<!-- App -->
+<script type="module" src="src/js/app.js"></script>
+
+</body>
+</html>
